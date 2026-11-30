@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T14:18+09:00",
+  "updated_at": "2026-11-30T21:17+09:00",
   "note": "数字は yfinance 経由の Yahoo Finance の値。取れなかった値は null（空欄）。投資の助言ではありません。",
   "stocks": [
     {
@@ -8,7 +8,7 @@
       "sector": "輸送用機器",
       "metrics": {
         "price": {
-          "value": 3467.0,
+          "value": 3409.0,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T"
         },
@@ -18,25 +18,25 @@
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（直近12か月）"
         },
         "per": {
-          "value": 10.04,
+          "value": 9.88,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（実績PER）"
         },
         "pbr": {
-          "value": 1.09,
+          "value": 1.07,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T"
         },
         "dividend_yield": {
-          "value": 2.88,
+          "value": 2.93,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（年間配当 ÷ 株価）"
         }
       },
       "check": {
-        "per_x_roe": 1.16,
-        "pbr": 1.09,
-        "gap_pct": 6.7,
+        "per_x_roe": 1.14,
+        "pbr": 1.07,
+        "gap_pct": 6.9,
         "status": "ほぼ一致"
       },
       "peer": {
@@ -54,7 +54,7 @@
       "sector": "食料品",
       "metrics": {
         "price": {
-          "value": 5996.0,
+          "value": 6027.0,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T"
         },
@@ -64,25 +64,25 @@
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（直近12か月）"
         },
         "per": {
-          "value": 17.55,
+          "value": 17.64,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（実績PER）"
         },
         "pbr": {
-          "value": 2.58,
+          "value": 2.6,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T"
         },
         "dividend_yield": {
-          "value": 2.27,
+          "value": 2.26,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（年間配当 ÷ 株価）"
         }
       },
       "check": {
-        "per_x_roe": 2.57,
-        "pbr": 2.58,
-        "gap_pct": -0.3,
+        "per_x_roe": 2.59,
+        "pbr": 2.6,
+        "gap_pct": -0.5,
         "status": "ほぼ一致"
       },
       "peer": {
@@ -100,7 +100,7 @@
       "sector": "情報・通信業",
       "metrics": {
         "price": {
-          "value": 3061.0,
+          "value": 3089.0,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T"
         },
@@ -110,12 +110,12 @@
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T（直近12か月）"
         },
         "per": {
-          "value": 13.58,
+          "value": 13.7,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T（実績PER）"
         },
         "pbr": {
-          "value": 1.06,
+          "value": 1.07,
           "date": "2026-11-30",
           "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T"
         },
@@ -126,8 +126,8 @@
         }
       },
       "check": {
-        "per_x_roe": 1.33,
-        "pbr": 1.06,
+        "per_x_roe": 1.34,
+        "pbr": 1.07,
         "gap_pct": 25.0,
         "status": "ずれが大きい"
       },
@@ -142,10 +142,10 @@
     }
   ],
   "warnings": [
-    "ソフトバンクグループ：PER×ROE＝1.33 に対し PBR＝1.06（差 25.0%）。数字の時点や定義の違い（直近12か月のROEと最新のPBRなど）か、どれかの値の誤りを確認"
+    "ソフトバンクグループ：PER×ROE＝1.34 に対し PBR＝1.07（差 25.0%）。数字の時点や定義の違い（直近12か月のROEと最新のPBRなど）か、どれかの値の誤りを確認"
   ],
   "changes": [
-    "株価：トヨタ自動車 3,467→3,467円（+0.0%）、JT（日本たばこ産業） 5,996→5,996円（+0.0%）、ソフトバンクグループ 3,061→3,061円（+0.0%）",
+    "株価：トヨタ自動車 3,467→3,409円（-1.7%）、JT（日本たばこ産業） 5,996→6,027円（+0.5%）、ソフトバンクグループ 3,061→3,089円（+0.9%）",
     "検算：ずれの大きい銘柄あり（warnings を参照）",
     "新しい資料：なし"
   ],
