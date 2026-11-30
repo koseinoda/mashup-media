@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3銘柄マッシュアップメディア</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1020);--ink:light-dark(#15161f,#f2f2f7);--ink2:light-dark(#4a4c5e,#b9bbcc);--rule:light-dark(#e4e4ec,#2b2d45);
+--cover:#1b1f5e;--panel:light-dark(#f4f4f9,#181a30);--acc:light-dark(#e8421f,#ff6a4a);--mark:light-dark(#ffe14d,#8a7300);
+--ok:light-dark(#0b8a5f,#3fd39b);--toyota:light-dark(#1f5fe0,#6f9bff);--jt:light-dark(#e8421f,#ff6a4a);--sbg:light-dark(#b07800,#f2b833)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP","Hiragino Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;letter-spacing:-.02em;line-height:1.2;margin:0}
+.cover{background:var(--cover);color:#fff}
+.issue{font-size:14px;color:#c9cbf2;margin:0 0 12px}
+.cover h1{font-size:clamp(32px,4.6vw,50px);font-weight:900}
+.cover h1 span{background:linear-gradient(transparent 60%,#e8421f 60%)}
+.lead{font-size:17px;color:#e6e7fb;margin:16px 0 0;max-width:38em}
+h2{font-size:clamp(24px,3vw,32px);font-weight:900;margin-bottom:6px}
+.kick{font-size:15px;color:var(--ink2);margin:0 0 20px}
+.points{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:p}
+.pt{border-top:4px solid var(--ink);padding-top:12px}
+.pt h3{font-size:19px;margin-bottom:6px}
+.pt h3::before{counter-increment:p;content:"要点" counter(p);display:block;font-size:14px;color:var(--acc);margin-bottom:2px}
+.pt p{margin:0;font-size:15.5px}
+mark{background:linear-gradient(transparent 55%,var(--mark) 55%);color:inherit}
+.gloss{columns:2 320px;column-gap:32px;margin:24px 0 0}
+.term{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--rule)}
+.term dt{font-weight:700}
+.term dd{margin:2px 0 0;font-size:15px}
+.term b{display:block}
+.srcline{font-size:14px;color:var(--ink2);margin-top:18px;overflow-wrap:anywhere}
+a{color:var(--toyota)}
+.watch{background:var(--panel)}
+.scroll{overflow-x:auto;background:var(--bg);border-radius:14px;border:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:13.5px;color:var(--ink2);border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+td .v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:17px}
+td .d{display:block;font-size:13px;color:var(--ink2);white-space:nowrap}
+td .d a{color:inherit}
+td.blank .v{color:var(--ink2);font-weight:400}
+.nm{font-weight:700;font-size:17px;border-left:6px solid var(--c);padding-left:10px;display:block}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.card{background:var(--bg);border-radius:14px;padding:14px 16px;border-top:6px solid var(--c)}
+.card h3{font-size:18px;margin-bottom:8px}
+.calc{font-size:15px;font-variant-numeric:tabular-nums}
+.calc b{font-size:20px}
+.st{display:inline-block;font-size:13px;font-weight:700;color:#fff;border-radius:6px;padding:1px 8px;margin-left:6px;background:var(--ink2)}
+.st.ok{background:var(--ok)}.st.ng{background:var(--acc)}
+.cmt{font-size:14.5px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--rule)}
+.box{border-radius:12px;padding:12px 16px;margin-top:16px;font-size:14.5px;background:var(--bg)}
+.box.warn{border:2px solid var(--acc)}
+.box ul{margin:6px 0 0;padding-left:1.2em}
+.err{border:2px solid var(--acc);border-radius:12px;padding:14px 16px;background:var(--bg)}
+footer{font-size:14px;color:var(--ink2)}
+@media(max-width:860px){.points,.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band cover"><div class="in">
+  <p class="issue">自分用の学習メディア ・ 3年「AIを用いた資産形成」第1回のレポートをもとに</p>
+  <h1>指標で見る<br><span>トヨタ・JT・ソフトバンクG</span></h1>
+  <p class="lead">授業のレポートの要点を自分の言葉でまとめ、3銘柄の最新の指標を並べました。指標の数字は毎週月曜の朝に自動で更新されます。</p>
+</div></header>
+
+<section class="band"><div class="in">
+  <h2>レポート要約</h2>
+  <p class="kick">原文は引用せず、要点を自分の言葉でまとめています。詳しくは最後の出典リンクから元のレポートを読んでください。</p>
+  <div class="points">
+    <div class="pt"><h3>4つの指標は1つの関係で結ばれる</h3><p>会社の稼ぐ力はROE、株価の高さはPERとPBRで表せる。<mark>PBRはPERとROEのかけ算</mark>なので、PBRが高い理由が「期待が大きいから」なのか「よく稼ぐから」なのかを分けて見られる。</p></div>
+    <div class="pt"><h3>同じニュースでも、業種で反応が分かれる</h3><p>米国の中間選挙のあと、規制と金利の不安からAI・半導体の株は大きく下がった。<mark>ソフトバンクG</mark>もその流れで売られた。一方で、決算が良かった<mark>トヨタ</mark>などの輸出株は上がった。</p></div>
+    <div class="pt"><h3>政治の決定で利益が消えることもある</h3><p>ロシア政府が<mark>JT</mark>の現地子会社を管理下に置き、利益のおよそ4分の1が見込めなくなった。株価の下げはそれ以上で、「先が読めない」ことでPERも下がったと読める。</p></div>
+  </div>
+  <dl class="gloss">
+    <div class="term"><dt>ROE（自己資本利益率）</dt><dd><b>純利益 ÷ 自己資本 × 100</b>株主のお金でどれだけ稼いだか。8%以上が一つの目安とされる。</dd></div>
+    <div class="term"><dt>PER（株価収益率）</dt><dd><b>株価 ÷ 1株当たり利益（EPS）</b>株価が利益の何年分か。業種で水準が違うので同業と比べる。</dd></div>
+    <div class="term"><dt>PBR（株価純資産倍率）</dt><dd><b>株価 ÷ 1株当たり純資産（BPS） ＝ PER × ROE</b>1倍を下回ると、会社の解散価値より株価が安い状態。</dd></div>
+    <div class="term"><dt>配当利回り</dt><dd><b>1株当たり配当 ÷ 株価 × 100</b>株価が下がると上がる。高いことが良い会社の証拠とは限らない。</dd></div>
+    <div class="term"><dt>益回り</dt><dd><b>1 ÷ PER × 100</b>利益を利回りで見たもの。国債の利回りと比べる物差しになる。</dd></div>
+    <div class="term"><dt>分割政府</dt><dd>大統領と議会の多数党が違う状態。法律が通りにくく、政策が急に変わりにくい。</dd></div>
+  </dl>
+  <p class="srcline">出典：3年「AIを用いた資産形成」第1回（2026年11月30日）「良質・上流・一次情報をキュレートする - マッシュアップメディア」節1・節2 <a href="https://katsuagezzz.github.io/inopro-docs/a01-3nen-1130.html">https://katsuagezzz.github.io/inopro-docs/a01-3nen-1130.html</a></p>
+</div></section>
+
+<section class="band watch"><div class="in">
+  <h2>注目銘柄</h2>
+  <p class="kick" id="meta">data.json を読み込んでいます…</p>
+  <div id="stocks"></div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p>数字の出典は表の中の各セルに書いてあります。取得できなかった値は「—」（空欄）で、推測では埋めていません。このページは学習用で、投資の助言ではありません。</p>
+</div></footer>
+
+<script>
+{
+const COLOR={"7203.T":"var(--toyota)","2914.T":"var(--jt)","9984.T":"var(--sbg)"};
+const COLS=[["price","株価","円",0],["roe","ROE","%",1],["per","PER","倍",1],["pbr","PBR","倍",2],["dividend_yield","配当利回り","%",2]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=(v,d)=>v==null?"—":Number(v).toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});
+const link=src=>{const m=String(src||"").match(/https?:\/\/\S+?(?=（|$|\s)/);return m?`<a href="${esc(m[0])}">${esc(src.replace(m[0],"").trim()||"出典")}</a>`:esc(src||"出典なし");};
+
+function cell(c,unit,d){
+  if(!c||c.value==null) return `<td class="blank"><span class="v">—</span><span class="d">取得できず</span></td>`;
+  return `<td><span class="v">${fmt(c.value,d)}${unit}</span><span class="d">${esc(c.date)}・${link(c.source)}</span></td>`;
+}
+function comment(s){
+  const p=s.peer||{},m=s.metrics,out=[];
+  [["per","PER","割高寄り","割安寄り"],["pbr","PBR","割高寄り","割安寄り"],["roe","ROE","よく稼いでいる","稼ぐ力は弱め"],["dividend_yield","配当利回り","高め","低め"]].forEach(([k,n,hi,lo])=>{
+    const a=m[k]?.value,b=p[k];
+    if(a!=null&&b!=null) out.push(`${n} ${fmt(a,1)} は同業平均 ${fmt(b,1)} より${a>=b?"高く"+hi:"低く"+lo}`);
+  });
+  if(!out.length) return `同業平均の値がまだ入っていないので、比較コメントは出していません（data.json の peer に、確かめた値と出典を入れると表示されます）。`;
+  return out.join("。")+`。<br><small>同業平均：${esc(p.date||"日付なし")}・${link(p.source)}</small>`;
+}
+function render(d){
+  document.getElementById("meta").textContent=`最終更新 ${d.updated_at.replace("T"," ")}（日本時間）。${d.note}`;
+  const rows=d.stocks.map(s=>`<tr><td><span class="nm" style="--c:${COLOR[s.code]||"var(--ink2)"}">${esc(s.name)}<small>${esc(s.code)} ・ ${esc(s.sector)}</small></span></td>${COLS.map(([k,,u,dg])=>cell(s.metrics[k],u,dg)).join("")}</tr>`).join("");
+  const cards=d.stocks.map(s=>{
+    const c=s.check||{},cls=c.status==="ほぼ一致"?"ok":c.status==="ずれが大きい"?"ng":"";
+    const body=c.per_x_roe==null?`<p class="calc">PER・ROE・PBRのどれかが空欄なので、検算できません。</p>`
+      :`<p class="calc">PER ${fmt(s.metrics.per.value,2)} × ROE ${fmt(s.metrics.roe.value/100,4)} ＝ <b>${fmt(c.per_x_roe,2)}</b><br>実際の PBR ＝ <b>${fmt(c.pbr,2)}</b><br>差 ${c.gap_pct>0?"＋":""}${fmt(c.gap_pct,1)}% <span class="st ${cls}">${esc(c.status)}</span></p>`;
+    return `<article class="card" style="--c:${COLOR[s.code]||"var(--ink2)"}"><h3>${esc(s.name)}　検算</h3>${body}<p class="cmt">${comment(s)}</p></article>`;
+  }).join("");
+  const warn=d.warnings?.length?`<div class="box warn"><b>警告</b><ul>${d.warnings.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  const chg=d.changes?.length?`<div class="box"><b>先週からの変更点</b><ul>${d.changes.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>`:"";
+  document.getElementById("stocks").innerHTML=`<div class="scroll"><table><thead><tr><th>銘柄</th>${COLS.map(c=>`<th>${c[1]}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div><div class="cards">${cards}</div>${warn}${chg}`;
+}
+fetch("data.json",{cache:"no-store"}).then(r=>{if(!r.ok) throw new Error(r.status);return r.json();}).then(render).catch(e=>{
+  document.getElementById("meta").textContent="";
+  document.getElementById("stocks").innerHTML=`<div class="err"><b>data.json を読み込めませんでした。</b><br>index.html をファイルとして直接開くと、ブラウザの制限で読み込めません。GitHub Pages で開くか、このフォルダで <code>python -m http.server</code> を実行して http://localhost:8000 を開いてください。（${esc(e.message)}）</div>`;
+});
+}
+</script>
+</body>
+</html>

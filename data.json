@@ -1,0 +1,196 @@
+{
+  "updated_at": "2026-11-30T14:18+09:00",
+  "note": "数字は yfinance 経由の Yahoo Finance の値。取れなかった値は null（空欄）。投資の助言ではありません。",
+  "stocks": [
+    {
+      "code": "7203.T",
+      "name": "トヨタ自動車",
+      "sector": "輸送用機器",
+      "metrics": {
+        "price": {
+          "value": 3467.0,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T"
+        },
+        "roe": {
+          "value": 11.58,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（直近12か月）"
+        },
+        "per": {
+          "value": 10.04,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（実績PER）"
+        },
+        "pbr": {
+          "value": 1.09,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T"
+        },
+        "dividend_yield": {
+          "value": 2.88,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/7203.T（年間配当 ÷ 株価）"
+        }
+      },
+      "check": {
+        "per_x_roe": 1.16,
+        "pbr": 1.09,
+        "gap_pct": 6.7,
+        "status": "ほぼ一致"
+      },
+      "peer": {
+        "per": null,
+        "pbr": null,
+        "roe": null,
+        "dividend_yield": null,
+        "date": null,
+        "source": null
+      }
+    },
+    {
+      "code": "2914.T",
+      "name": "JT（日本たばこ産業）",
+      "sector": "食料品",
+      "metrics": {
+        "price": {
+          "value": 5996.0,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T"
+        },
+        "roe": {
+          "value": 14.66,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（直近12か月）"
+        },
+        "per": {
+          "value": 17.55,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（実績PER）"
+        },
+        "pbr": {
+          "value": 2.58,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T"
+        },
+        "dividend_yield": {
+          "value": 2.27,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/2914.T（年間配当 ÷ 株価）"
+        }
+      },
+      "check": {
+        "per_x_roe": 2.57,
+        "pbr": 2.58,
+        "gap_pct": -0.3,
+        "status": "ほぼ一致"
+      },
+      "peer": {
+        "per": null,
+        "pbr": null,
+        "roe": null,
+        "dividend_yield": null,
+        "date": null,
+        "source": null
+      }
+    },
+    {
+      "code": "9984.T",
+      "name": "ソフトバンクグループ",
+      "sector": "情報・通信業",
+      "metrics": {
+        "price": {
+          "value": 3061.0,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T"
+        },
+        "roe": {
+          "value": 9.76,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T（直近12か月）"
+        },
+        "per": {
+          "value": 13.58,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T（実績PER）"
+        },
+        "pbr": {
+          "value": 1.06,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T"
+        },
+        "dividend_yield": {
+          "value": 0.36,
+          "date": "2026-11-30",
+          "source": "Yahoo Finance（yfinance） https://finance.yahoo.com/quote/9984.T（年間配当 ÷ 株価）"
+        }
+      },
+      "check": {
+        "per_x_roe": 1.33,
+        "pbr": 1.06,
+        "gap_pct": 25.0,
+        "status": "ずれが大きい"
+      },
+      "peer": {
+        "per": null,
+        "pbr": null,
+        "roe": null,
+        "dividend_yield": null,
+        "date": null,
+        "source": null
+      }
+    }
+  ],
+  "warnings": [
+    "ソフトバンクグループ：PER×ROE＝1.33 に対し PBR＝1.06（差 25.0%）。数字の時点や定義の違い（直近12か月のROEと最新のPBRなど）か、どれかの値の誤りを確認"
+  ],
+  "changes": [
+    "株価：トヨタ自動車 3,467→3,467円（+0.0%）、JT（日本たばこ産業） 5,996→5,996円（+0.0%）、ソフトバンクグループ 3,061→3,061円（+0.0%）",
+    "検算：ずれの大きい銘柄あり（warnings を参照）",
+    "新しい資料：なし"
+  ],
+  "reports_seen": [
+    "a01-3nen-1130.html",
+    "b01-kinri.html",
+    "b02-torihiki.html",
+    "b03-hikaku.html",
+    "b04-ranking.html",
+    "b05-kahei.html",
+    "b06-kinyu.html",
+    "b07-gyudon.html",
+    "b08-konbini.html",
+    "b09-ai-sangyo.html",
+    "b10-butsuri.html",
+    "b11-shokuba.html",
+    "d09-4nen-1019.html",
+    "d10-4nen-1026.html",
+    "d11-2nen-1026.html",
+    "d12-1102.html",
+    "d13-1109.html",
+    "d14-1116.html",
+    "d15-1123.html",
+    "k01-2nen-kabuka.html",
+    "k02-2nen-shukei.html",
+    "k03-4nen-kabuka.html",
+    "k04-4nen-shukei.html",
+    "k05-4nen-suii.html",
+    "k06-2nen-suii.html",
+    "s01-shiken.html",
+    "s02-yougo.html",
+    "s03-zenki.html",
+    "y01-2nen-1005.html",
+    "y02-4nen-1005.html",
+    "y03-2nen-1019.html",
+    "y04-4nen-1019.html",
+    "y05-2nen-1026.html",
+    "y06-4nen-1026.html",
+    "y07-2nen-1102.html",
+    "y08-4nen-1102.html",
+    "y09-2nen-1109.html",
+    "y10-4nen-1109.html",
+    "y11-2nen-1116.html",
+    "y12-4nen-1116.html",
+    "y13-2nen-1123.html"
+  ],
+  "new_reports": []
+}

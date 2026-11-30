@@ -1,0 +1,52 @@
+name: 毎週の指標更新
+
+on:
+  schedule:
+    # 毎週月曜 8:00（日本時間）＝ 日曜 23:00（UTC）。混雑時は数十分遅れることがある
+    - cron: "0 23 * * 0"
+  workflow_dispatch: {}   # Actions 画面から手動でも実行できる
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: ライブラリを入れる
+        run: pip install -r requirements.txt
+
+      - name: data.json を更新する
+        run: python scripts/update_data.py
+
+      - name: 変更点をまとめに書く
+        run: |
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("data.json", encoding="utf-8"))
+          print("## 先週からの変更点")
+          for line in d["changes"]:
+              print("- " + line)
+          if d["warnings"]:
+              print("\n## 警告")
+              for w in d["warnings"]:
+                  print("- " + w)
+          EOF
+
+      - name: 変更があれば commit する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+            exit 0
+          fi
+          git commit -m "data.json を更新（$(TZ=Asia/Tokyo date +%Y-%m-%d)）"
+          git push
